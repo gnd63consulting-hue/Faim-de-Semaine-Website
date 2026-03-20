@@ -29,7 +29,7 @@ export default function Hero() {
               qui&nbsp;se&nbsp;vit.
             </span>
             <br />
-            <em className="font-heading italic text-cherry-coulis not-italic">
+            <em className="font-heading italic text-cherry-coulis">
               Le brunch
               <br />
               qui&nbsp;se&nbsp;peint.
