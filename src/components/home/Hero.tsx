@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-
 const PILLS = [
   "Je viens pour bruncher",
   "Je viens pour le brunch Art",
@@ -9,27 +5,31 @@ const PILLS = [
 ] as const;
 
 export default function Hero() {
-  const [activePill, setActivePill] = useState(0);
-
   return (
     <section className="bg-surface px-5 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
       <div className="mx-auto max-w-7xl md:flex md:items-start md:gap-16">
         {/* ── Left column ── */}
         <div className="md:flex-1">
           {/* Kicker */}
-          <p className="font-label text-[0.65rem] font-medium uppercase tracking-[0.18em] text-rose-jam">
+          <p
+            className="font-label text-rose-jam uppercase tracking-[0.18em]"
+            style={{ fontSize: "0.65rem" }}
+          >
             Le premier brunch &amp; paint de Paris
           </p>
 
-          {/* Headline — lots of breathing room */}
-          <h1 className="mt-8 font-heading text-[2.8rem] leading-[1.02] tracking-[-0.02em] md:mt-10 md:text-[4.2rem]">
+          {/* Headline */}
+          <h1
+            className="mt-8 font-heading leading-[1.02] tracking-[-0.02em] md:mt-10"
+            style={{ fontSize: "clamp(2.8rem, 5vw, 4.2rem)" }}
+          >
             <span className="text-cocoa-mocha">
               Le brunch
               <br />
               qui&nbsp;se&nbsp;vit.
             </span>
             <br />
-            <em className="font-heading italic text-cherry-coulis">
+            <em className="not-italic font-heading italic text-cherry-coulis">
               Le brunch
               <br />
               qui&nbsp;se&nbsp;peint.
@@ -37,23 +37,19 @@ export default function Hero() {
           </h1>
 
           {/* Description */}
-          <p className="mt-8 max-w-[340px] font-body text-[0.88rem] leading-relaxed text-cocoa-mocha/65 md:mt-10">
+          <p className="mt-8 max-w-[340px] font-body text-sm leading-relaxed text-cocoa-mocha/65 md:mt-10">
             Un moment unique où gastronomie créative et expression artistique se
-            rencontrent autour d'une table.
+            rencontrent autour d&#39;une table.
           </p>
 
           {/* Pill selector */}
           <div className="mt-8 flex flex-wrap gap-2.5 md:mt-10">
-            {PILLS.map((label, i) => (
+            {PILLS.map((label) => (
               <button
                 key={label}
                 type="button"
-                onClick={() => setActivePill(i)}
-                className={`rounded-pill border px-4 py-2.5 font-label text-[0.6rem] font-medium uppercase tracking-[0.08em] transition-all active:scale-[0.98] ${
-                  activePill === i
-                    ? "border-primary bg-primary text-white"
-                    : "border-outline-variant bg-transparent text-cocoa-mocha hover:border-cocoa-mocha/30"
-                }`}
+                className="rounded-pill border border-outline-variant bg-transparent px-4 py-2.5 font-label text-cocoa-mocha transition-colors hover:border-cocoa-mocha/30"
+                style={{ fontSize: "0.6rem", letterSpacing: "0.08em", textTransform: "uppercase" }}
               >
                 {label}
               </button>
@@ -64,13 +60,15 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap gap-3 md:mt-10">
             <button
               type="button"
-              className="rounded-ceramic bg-primary px-7 py-3.5 font-label text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-white shadow-ambient transition-transform active:scale-[0.98]"
+              className="rounded-ceramic bg-primary px-7 py-3.5 font-label font-semibold uppercase text-white shadow-ambient transition-transform active:scale-[0.98]"
+              style={{ fontSize: "0.7rem", letterSpacing: "0.08em" }}
             >
               Réserver
             </button>
             <button
               type="button"
-              className="rounded-ceramic border border-outline-variant bg-transparent px-7 py-3.5 font-label text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-cocoa-mocha transition-transform hover:border-cocoa-mocha/30 active:scale-[0.98]"
+              className="rounded-ceramic border border-outline-variant bg-transparent px-7 py-3.5 font-label font-semibold uppercase text-cocoa-mocha transition-transform hover:border-cocoa-mocha/30 active:scale-[0.98]"
+              style={{ fontSize: "0.7rem", letterSpacing: "0.08em" }}
             >
               Voir la carte
             </button>
