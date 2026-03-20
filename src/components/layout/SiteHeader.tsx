@@ -9,7 +9,7 @@ const NAV_LINKS = [
 export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="mx-auto flex max-w-[430px] items-center justify-between px-5 py-3 md:max-w-6xl md:px-8 md:py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-10 md:py-4">
         {/* Left: hamburger + brand */}
         <div className="flex items-center gap-2.5">
           <button
